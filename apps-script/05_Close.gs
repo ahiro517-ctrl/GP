@@ -8,7 +8,7 @@
 function handleClose_(text, slackUserId) {
   const tokens = splitTokens_(text);
   if (tokens.length < 1) {
-    return ephemeralResponse_('使い方: `/close <project_id>`');
+    return ephemeralResponse_('使い方: `/hatchu-close <project_id>`');
   }
   const projectId = tokens[0];
   const project = findProjectById_(projectId);

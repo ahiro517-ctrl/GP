@@ -49,7 +49,7 @@
 5. スプレッドシートに戻って再読み込み → メニュー「📒 発注台帳 → 初期化」を実行
 6. メニュー「📒 発注台帳 → サンプル案件を追加」で `PJ-YYYYMMDD-001` ができる
 7. デプロイ → ウェブアプリ：「アクセスできるユーザー＝全員」で発行 → URL を控える
-8. Slack App を作成して Slash Command を `/hatchu` `/hatchu-fix` `/status` `/close` の4つ分作る。リクエストURL に上記 URL を入れる
+8. Slack App を作成して Slash Command を `/hatchu` `/hatchu-fix` `/hatchu-status` `/hatchu-close` の4つ分作る。リクエストURL に上記 URL を入れる
 
 詳しくは [`docs/SETUP.md`](docs/SETUP.md)。
 
@@ -70,12 +70,12 @@
 
 ### 自分の状況確認
 ```
-/status
+/hatchu-status
 ```
 
 ### 案件クローズ宣言
 ```
-/close PJ-20260510-001
+/hatchu-close PJ-20260510-001
 ```
 
 ### Google Form 経由で登録

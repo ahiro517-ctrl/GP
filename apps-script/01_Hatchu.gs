@@ -23,10 +23,10 @@ function doPost(e) {
     }
 
     switch (command) {
-      case 'hatchu':     return handleHatchu_(text, userId, userName);
-      case 'hatchu-fix': return handleHatchuFix_(text, userId);
-      case 'status':     return handleStatus_(userId, userName);
-      case 'close':      return handleClose_(text, userId);
+      case 'hatchu':        return handleHatchu_(text, userId, userName);
+      case 'hatchu-fix':    return handleHatchuFix_(text, userId);
+      case 'hatchu-status': return handleStatus_(userId, userName);
+      case 'hatchu-close':  return handleClose_(text, userId);
       default:
         return ephemeralResponse_('❓ 未対応のコマンド: /' + command);
     }

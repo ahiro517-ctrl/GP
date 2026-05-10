@@ -63,8 +63,10 @@
    |---|---|---|
    | `/hatchu` | (デプロイURL) | 発注を登録 |
    | `/hatchu-fix` | (デプロイURL) | 発注を訂正 |
-   | `/status` | (デプロイURL) | 自分の状況 |
-   | `/close` | (デプロイURL) | 案件クローズ宣言 |
+   | `/hatchu-status` | (デプロイURL) | 自分の状況 |
+   | `/hatchu-close` | (デプロイURL) | 案件クローズ宣言 |
+
+   ※ `/status` や `/close` はワークスペースで既に他のアプリが使っている可能性が高いので、`hatchu-` プレフィックスで統一しています。
 
 7. （任意）**Basic Information** → Signing Secret をコピーして「通知設定」タブの `SLACK_SIGNING_SECRET` に貼り付け。
 
