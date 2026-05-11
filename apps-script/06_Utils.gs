@@ -29,12 +29,13 @@ function invoiceCutoffFromEventDate_(eventDate) {
 }
 
 function findProjectById_(projectId) {
+  const target = String(projectId).trim();
   const sh = SpreadsheetApp.getActive().getSheetByName(SHEET_NAMES.PROJECTS);
   const last = sh.getLastRow();
   if (last < 2) return null;
   const values = sh.getRange(2, 1, last - 1, PROJECT_HEADERS.length).getValues();
   for (let i = 0; i < values.length; i++) {
-    if (values[i][0] === projectId) {
+    if (String(values[i][0]).trim() === target) {
       return { row: i + 2, values: values[i], obj: rowToObject_(PROJECT_HEADERS, values[i]) };
     }
   }
@@ -42,12 +43,13 @@ function findProjectById_(projectId) {
 }
 
 function findOrderById_(orderId) {
+  const target = String(orderId).trim();
   const sh = SpreadsheetApp.getActive().getSheetByName(SHEET_NAMES.ORDERS);
   const last = sh.getLastRow();
   if (last < 2) return null;
   const values = sh.getRange(2, 1, last - 1, ORDER_HEADERS.length).getValues();
   for (let i = 0; i < values.length; i++) {
-    if (values[i][0] === orderId) {
+    if (String(values[i][0]).trim() === target) {
       return { row: i + 2, values: values[i], obj: rowToObject_(ORDER_HEADERS, values[i]) };
     }
   }

@@ -14,7 +14,7 @@ function handleClose_(text, slackUserId) {
   const project = findProjectById_(projectId);
   if (!project) return ephemeralResponse_('❌ project_id が見つかりません: ' + projectId);
 
-  const orders = readOrders_().filter(o => o.project_id === projectId);
+  const orders = readOrders_().filter(o => String(o.project_id).trim() === String(projectId).trim());
   if (orders.length === 0) {
     return ephemeralResponse_('⚠️ この案件にはまだ発注が1件もありません。');
   }

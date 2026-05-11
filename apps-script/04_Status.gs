@@ -29,7 +29,7 @@ function handleStatus_(slackUserId, slackUserName) {
   myProjects.forEach(p => {
     const rev = Number(p.revenue_estimate) || 0;
     const cost = orders
-      .filter(o => o.project_id === p.project_id)
+      .filter(o => String(o.project_id).trim() === String(p.project_id).trim())
       .reduce((s, o) => s + (Number(o.amount_estimate) || 0), 0);
     estimatedGross += (rev - cost);
   });
